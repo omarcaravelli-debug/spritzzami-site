@@ -153,12 +153,11 @@ export default function UpcomingEvents() {
                   )}
                 </h3>
 
-                <p className="mt-4 max-w-xl font-body text-sm text-white/80 sm:mt-5 sm:text-lg">
-                  {isActive
-                    ? upcomingConfig.description ||
-                      `Nuova tappa per il polpo Spritzzami: ci vediamo da ${upcomingConfig.venue} a ${upcomingConfig.city}.`
-                    : 'Stiamo cucinando una nuova location per il prossimo round.'}
-                </p>
+                {!isActive && (
+                  <p className="mt-4 max-w-xl font-body text-sm text-white/80 sm:mt-5 sm:text-lg">
+                    Stiamo cucinando una nuova location per il prossimo round.
+                  </p>
+                )}
 
                 {/* Schede informative */}
                 <div className="mt-6 grid grid-cols-2 gap-2 font-mono text-[11px] sm:mt-8 sm:gap-4 sm:text-sm">
