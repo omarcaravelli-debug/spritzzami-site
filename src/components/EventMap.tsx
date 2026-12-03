@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { MapContainer, Marker, Popup, Tooltip, TileLayer, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import { events, formatDate, type SpritzEvent } from '../data/events';
+import { hasActiveUpcomingEvent } from '../data/upcoming';
 import SectionHeading from './SectionHeading';
 import Reveal from './Reveal';
 
@@ -165,10 +166,17 @@ export default function EventMap({
   };
 
   return (
-    <section id="mappa" className="flex flex-col justify-center px-3 pt-20 pb-8 sm:px-6 sm:pt-24 sm:pb-12">
+    <section
+      id="mappa"
+      className={
+        hasActiveUpcomingEvent
+          ? 'flex flex-col justify-center border-t-2 border-line px-3 py-12 sm:px-6 sm:py-20'
+          : 'flex flex-col justify-center px-3 pt-20 pb-8 sm:px-6 sm:pt-24 sm:pb-12'
+      }
+    >
       <div className="mx-auto w-full max-w-7xl">
         <SectionHeading
-          index="01"
+          index={hasActiveUpcomingEvent ? '02' : '01'}
           kicker="Le serate"
           title="MEMORIES"
           sub="Clicca un punto sulla mappa o nella lista per vedere i dettagli e le foto."
@@ -272,7 +280,7 @@ export default function EventMap({
                           )}
                           <h3 className="font-display text-base uppercase tracking-wider text-white sm:text-lg leading-tight">{event.title}</h3>
                           <p className="mt-0.5 font-mono text-[10px] text-white/80 sm:text-[11px]">
-                            {event.venue} · {event.city} · {formatDate(event.date)}
+                            {event.venue} · {event.city} · {event.date ? formatDate(event.date) : (event.hours ?? 'Data in arrivo')}
                           </p>
                           {event.externalGalleryUrl ? (
                             <a
@@ -288,7 +296,7 @@ export default function EventMap({
                               href="#eventi"
                               className="mt-2 block w-full rounded-sm bg-white py-1.5 text-center font-mono text-xs font-bold uppercase tracking-wider text-[#ff5c00] transition-colors hover:bg-white/90"
                             >
-                              Dettagli serata ↓
+                              {hasActiveUpcomingEvent ? 'Dettagli serata ↑' : 'Dettagli serata ↓'}
                             </a>
                           ) : (
                             <button
@@ -352,6 +360,15 @@ export default function EventMap({
                         event.slug === 'vol-6-corso-umberto' ? 'object-bottom' : 'object-center'
                       }`}
                     />
+                  ) : event.upcoming ? (
+                    <div className="flex h-12 w-12 shrink-0 -rotate-2 items-center justify-center rounded border border-white/30 bg-[#141414] transition-transform group-hover:rotate-0 sm:h-14 sm:w-14">
+                      <span
+                        className="font-display text-4xl leading-none text-[#ff5c00] sm:text-5xl"
+                        aria-hidden="true"
+                      >
+                        ?
+                      </span>
+                    </div>
                   ) : (
                     <div className="flex h-12 w-12 shrink-0 -rotate-2 items-center justify-center rounded bg-white/20 transition-transform group-hover:rotate-0 sm:h-14 sm:w-14">
                       <img src="/logo.png" alt="" width={32} height={32} loading="lazy" decoding="async" className="h-8 w-8 opacity-70" />
@@ -369,7 +386,7 @@ export default function EventMap({
                       )}
                     </div>
                     <p className="mt-0.5 truncate font-mono text-[10px] text-white/80 sm:text-[11px]">
-                      {event.venue} · {event.city} · {formatDate(event.date)}
+                      {event.venue} · {event.city} · {event.date ? formatDate(event.date) : (event.hours ?? 'Data in arrivo')}
                     </p>
                   </div>
                 </button>

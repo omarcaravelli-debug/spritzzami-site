@@ -7,12 +7,13 @@ export interface SpritzEvent {
   category?: 'bar' | 'cafe' | 'sports' | 'restaurant';
   venue: string;
   city: string;
-  date: string;
+  date: string | null;
+  hours?: string;
   coords: [number, number];
   description: string;
   driveUrl?: string;
   externalGalleryUrl?: string;
-  /** true se la data è oggi o nel futuro */
+  /** true se la data è oggi o nel futuro (o ancora da definire) */
   upcoming: boolean;
   cover: string | null;
   photos: string[];
@@ -38,9 +39,10 @@ today.setHours(0, 0, 0, 0);
 export const events: SpritzEvent[] = (eventsMeta as Omit<SpritzEvent, 'upcoming' | 'cover' | 'photos'>[])
   .map((e) => {
     const photos = photosFor(e.slug);
+    const hasValidDate = Boolean(e.date && !Number.isNaN(new Date(e.date).getTime()));
     return {
       ...e,
-      upcoming: new Date(e.date) >= today,
+      upcoming: !hasValidDate || new Date(e.date as string) >= today,
       cover: photos.find((p) => p.includes('cover')) ?? photos[0] ?? null,
       photos,
     };
@@ -49,10 +51,13 @@ export const events: SpritzEvent[] = (eventsMeta as Omit<SpritzEvent, 'upcoming'
 export const upcomingEvents = events.filter((e) => e.upcoming);
 export const pastEvents = events.filter((e) => !e.upcoming);
 
-export function formatDate(iso: string): string {
+export function formatDate(iso?: string | null, fallback = 'Data in arrivo'): string {
+  if (!iso) return fallback;
+  const parsed = new Date(iso);
+  if (Number.isNaN(parsed.getTime())) return fallback;
   return new Intl.DateTimeFormat('it-IT', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
-  }).format(new Date(iso));
+  }).format(parsed);
 }

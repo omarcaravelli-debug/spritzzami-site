@@ -1,12 +1,19 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { siteConfig } from '../config';
+import { hasActiveUpcomingEvent } from '../data/upcoming';
 
-const LINKS = [
-  { href: '#mappa', label: 'Memories' },
-  { href: '#eventi', label: 'Prossimi eventi' },
-  { href: '#contatti', label: 'Contatti' },
-];
+const LINKS = hasActiveUpcomingEvent
+  ? [
+      { href: '#eventi', label: 'Prossimi eventi' },
+      { href: '#mappa', label: 'Memories' },
+      { href: '#contatti', label: 'Contatti' },
+    ]
+  : [
+      { href: '#mappa', label: 'Memories' },
+      { href: '#eventi', label: 'Prossimi eventi' },
+      { href: '#contatti', label: 'Contatti' },
+    ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);

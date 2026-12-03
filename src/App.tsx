@@ -7,6 +7,7 @@ import UpcomingEvents from './components/UpcomingEvents';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import type { SpritzEvent } from './data/events';
+import { hasActiveUpcomingEvent } from './data/upcoming';
 
 const GalleryModal = lazy(() => import('./components/GalleryModal'));
 
@@ -24,9 +25,19 @@ export default function App() {
     <div className="min-h-screen overflow-x-clip bg-[#ff5c00] text-white">
       <Navbar />
       <main id="top">
-        <EventMap onOpenGallery={setGallery} />
-        <MarqueeBanner />
-        <UpcomingEvents />
+        {hasActiveUpcomingEvent ? (
+          <>
+            <UpcomingEvents />
+            <MarqueeBanner />
+            <EventMap onOpenGallery={setGallery} />
+          </>
+        ) : (
+          <>
+            <EventMap onOpenGallery={setGallery} />
+            <MarqueeBanner />
+            <UpcomingEvents />
+          </>
+        )}
         <MarqueeBanner />
         <Contact />
       </main>

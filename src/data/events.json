@@ -7,7 +7,10 @@
     "venue": "La Pergola, Via per Cà de Bolli 11",
     "city": "San Martino in Strada",
     "date": "2026-07-31",
-    "coords": [45.28415, 9.53875],
+    "coords": [
+      45.28415,
+      9.53875
+    ],
     "description": "Serata Spritzzami a La Pergola di San Martino in Strada.",
     "externalGalleryUrl": "https://photos.app.goo.gl/VLKfRrnL2ZyF6L4u6"
   },
@@ -19,7 +22,10 @@
     "venue": "Via Miglioli, 23",
     "city": "Crema",
     "date": "2026-05-01",
-    "coords": [45.3671, 9.6991],
+    "coords": [
+      45.3671,
+      9.6991
+    ],
     "description": "Serata Spritzzami al Zanzibar di Crema.",
     "externalGalleryUrl": "https://photos.app.goo.gl/PzQnqwQszB45G3gA6"
   },
@@ -31,7 +37,10 @@
     "venue": "Corso Roma, 84",
     "city": "Lodi",
     "date": "2026-07-12",
-    "coords": [45.31224, 9.50436],
+    "coords": [
+      45.31224,
+      9.50436
+    ],
     "description": "Serata Spritzzami al Bar Masseroni in Corso Roma a Lodi.",
     "externalGalleryUrl": "https://photos.app.goo.gl/uj193Z3ideQDKPR49"
   },
@@ -43,7 +52,10 @@
     "venue": "Aura Club Garden, Piazza G. Marconi 5",
     "city": "Paullo",
     "date": "2026-09-11",
-    "coords": [45.41648, 9.40238],
+    "coords": [
+      45.41648,
+      9.40238
+    ],
     "description": "Serata Spritzzami all'Aura Club Garden di Paullo."
   },
   {
@@ -54,7 +66,10 @@
     "venue": "Ristorante Al Portico dei Pensieri, Piazza della Vittoria 22",
     "city": "Lodi",
     "date": "2026-10-04",
-    "coords": [45.31358, 9.50262],
+    "coords": [
+      45.31358,
+      9.50262
+    ],
     "description": "Serata Spritzzami Al Portico dei Pensieri in Piazza della Vittoria a Lodi.",
     "externalGalleryUrl": "https://photos.app.goo.gl/E9LGni6awFPRFWbS6"
   },
@@ -66,7 +81,10 @@
     "venue": "Bar Motta, Corso Umberto I 44",
     "city": "Lodi",
     "date": "2026-10-18",
-    "coords": [45.315399, 9.504175],
+    "coords": [
+      45.315399,
+      9.504175
+    ],
     "description": "Serata Spritzzami al Bar Motta in Corso Umberto I 44 a Lodi.",
     "externalGalleryUrl": "https://photos.app.goo.gl/ioyPWgR7SWpJhGJE6"
   },
@@ -78,7 +96,10 @@
     "venue": "Re Matto Caffè, Via Volturno 9",
     "city": "Lodi",
     "date": "2026-11-01",
-    "coords": [45.31505, 9.50440],
+    "coords": [
+      45.31505,
+      9.5044
+    ],
     "description": "Serata Spritzzami al Re Matto Caffè in Via Volturno 9 a Lodi.",
     "externalGalleryUrl": "https://photos.app.goo.gl/EVaze2kPzeX1jLGJ9"
   },
@@ -90,8 +111,26 @@
     "venue": "Moody's Bar, Piazza Castello 32",
     "city": "Lodi",
     "date": "2026-11-15",
-    "coords": [45.31263, 9.49928],
+    "coords": [
+      45.31263,
+      9.49928
+    ],
     "description": "Serata Spritzzami al Moody's Bar in Piazza Castello 32 a Lodi.",
     "externalGalleryUrl": "https://photos.app.goo.gl/7BaVUGhKd3F1qsUZ6"
+  },
+  {
+    "slug": "vol-9-a-casa-di-amici",
+    "title": "VOL. 9 — A CASA DI AMICI",
+    "mapLabel": "A Casa di Amici",
+    "category": "bar",
+    "venue": "A Casa di Amici, Via Conciliazione 8",
+    "city": "Melegnano (MI)",
+    "date": null,
+    "hours": "19:00 – till late",
+    "coords": [
+      45.3585,
+      9.3237
+    ],
+    "description": "Serata Spritzzami da A Casa di Amici in Via Conciliazione 8 a Melegnano (MI)."
   }
 ]
