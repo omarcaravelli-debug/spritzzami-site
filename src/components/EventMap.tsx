@@ -268,7 +268,9 @@ export default function EventMap({
                             loading="lazy"
                             decoding="async"
                             className={`h-52 w-full object-cover sm:h-56 ${
-                              event.slug === 'vol-6-corso-umberto' ? 'object-bottom' : 'object-center'
+                              event.slug === 'vol-6-corso-umberto' || event.slug === 'vol-9-a-casa-di-amici'
+                                ? 'object-bottom'
+                                : 'object-center'
                             }`}
                           />
                         )}
@@ -357,7 +359,9 @@ export default function EventMap({
                       loading="lazy"
                       decoding="async"
                       className={`h-12 w-12 shrink-0 -rotate-2 rounded object-cover transition-transform duration-200 group-hover:rotate-0 sm:h-14 sm:w-14 ${
-                        event.slug === 'vol-6-corso-umberto' ? 'object-bottom' : 'object-center'
+                        event.slug === 'vol-6-corso-umberto' || event.slug === 'vol-9-a-casa-di-amici'
+                          ? 'object-bottom'
+                          : 'object-center'
                       }`}
                     />
                   ) : event.upcoming ? (

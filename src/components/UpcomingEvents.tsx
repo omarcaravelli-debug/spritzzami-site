@@ -92,7 +92,7 @@ export default function UpcomingEvents() {
       ? `${hoursRange} · DATA IN ARRIVO`
       : 'IN ARRIVO A BREVE';
 
-  const fullAddress = `${upcomingConfig.address}, ${upcomingConfig.city}`;
+  const fullAddress = [upcomingConfig.address, upcomingConfig.city].filter(Boolean).join(', ');
 
   return (
     <section
@@ -171,7 +171,7 @@ export default function UpcomingEvents() {
                   </div>
                   <div className="rounded border border-white/15 bg-black/40 p-2.5 sm:p-4 backdrop-blur-sm">
                     <div className="text-[9px] uppercase tracking-wider text-white/50 sm:text-xs sm:tracking-widest">
-                      Data & Ora
+                      {hoursRange ? 'Data & Ora' : 'Data'}
                     </div>
                     <div className="mt-1 flex items-center gap-1 font-bold uppercase tracking-wider text-[#ff5c00] sm:gap-1.5">
                       {isActive ? dateTimeText : 'IN ARRIVO A BREVE'}
@@ -179,7 +179,7 @@ export default function UpcomingEvents() {
                   </div>
                   <div className="rounded border border-white/15 bg-black/40 p-2.5 sm:p-4 backdrop-blur-sm">
                     <div className="text-[9px] uppercase tracking-wider text-white/50 sm:text-xs sm:tracking-widest">
-                      {isActive ? 'Indirizzo' : 'Line-up'}
+                      {isActive ? (upcomingConfig.address ? 'Indirizzo' : 'Città') : 'Line-up'}
                     </div>
                     <div className="mt-1 flex items-center gap-1 font-bold uppercase tracking-wider text-white sm:gap-1.5">
                       {isActive ? fullAddress : 'SECRET GUESTS'}

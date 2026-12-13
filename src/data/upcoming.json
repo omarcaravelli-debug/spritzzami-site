@@ -1,13 +1,13 @@
 {
   "active": true,
-  "volume": 9,
-  "slug": "vol-9-a-casa-di-amici",
-  "venue": "A Casa di Amici",
-  "address": "Via Conciliazione 8",
-  "city": "Melegnano (MI)",
-  "date": "2026-12-11",
-  "startTime": "19:00",
-  "endTime": "till late",
+  "volume": 10,
+  "slug": "vol-10-secret-location",
+  "venue": "Secret Location",
+  "address": "",
+  "city": "Lodi",
+  "date": "2026-12-20",
+  "startTime": "",
+  "endTime": "",
   "category": "bar",
-  "description": "Nuova tappa per il polpo Spritzzami: ci vediamo al bar A Casa di Amici in Via Conciliazione 8 a Melegnano (MI)."
+  "description": "Prossima tappa Spritzzami a Lodi: Secret Location, domenica 20 dicembre."
 }
