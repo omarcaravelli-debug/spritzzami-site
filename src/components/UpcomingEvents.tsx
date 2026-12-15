@@ -42,20 +42,6 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
   );
 }
 
-function renderHighlightedTitle(venue: string) {
-  const words = venue.trim().split(/\s+/);
-  if (words.length <= 1) {
-    return <span className="text-[#ff5c00]">{venue}</span>;
-  }
-  const lead = words.slice(0, -1).join(' ');
-  const last = words[words.length - 1];
-  return (
-    <>
-      {lead} <span className="text-[#ff5c00]">{last}</span>
-    </>
-  );
-}
-
 export default function UpcomingEvents() {
   const isActive = upcomingConfig.active;
   const volLabel = formatVolumeNumber(upcomingConfig.volume);
@@ -144,7 +130,7 @@ export default function UpcomingEvents() {
               <div>
                 <h3 className="font-display text-4xl uppercase tracking-wider text-white sm:text-6xl lg:text-7xl leading-[0.95]">
                   {isActive ? (
-                    renderHighlightedTitle(upcomingConfig.venue)
+                    upcomingConfig.venue
                   ) : (
                     <>
                       WORK IN <br />
