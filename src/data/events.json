@@ -133,5 +133,20 @@
     ],
     "description": "Serata Spritzzami da A Casa di Amici in Via Conciliazione 8 a Melegnano (MI).",
     "externalGalleryUrl": "https://photos.app.goo.gl/wTmJDw55TAtDCBGP6"
+  },
+  {
+    "slug": "vol-10-officina-del-dolce-vikand-e-vistarini",
+    "title": "VOL. 10 — OFFICINA DEL DOLCE, VIKAND E VISTARINI",
+    "mapLabel": "Officina del Dolce, Vikand e Vistarini",
+    "category": "bar",
+    "venue": "Officina del Dolce, Vikand e Vistarini, Piazza della Vittoria 31, 36, 37",
+    "city": "Lodi",
+    "date": "2026-12-20",
+    "hours": "19:00 – 23:30",
+    "coords": [
+      45.31389,
+      9.50244
+    ],
+    "description": "Serata Spritzzami da Officina del Dolce, Vikand e Vistarini in Piazza della Vittoria 31, 36, 37 a Lodi."
   }
 ]

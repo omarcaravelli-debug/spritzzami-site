@@ -1,13 +1,13 @@
 {
   "active": true,
   "volume": 10,
-  "slug": "vol-10-secret-location",
-  "venue": "Secret Location",
-  "address": "",
+  "slug": "vol-10-officina-del-dolce-vikand-e-vistarini",
+  "venue": "Officina del Dolce, Vikand e Vistarini",
+  "address": "Piazza della Vittoria 31, 36, 37",
   "city": "Lodi",
   "date": "2026-12-20",
-  "startTime": "",
-  "endTime": "",
+  "startTime": "19:00",
+  "endTime": "23:30",
   "category": "bar",
-  "description": "Prossima tappa Spritzzami a Lodi: Secret Location, domenica 20 dicembre."
+  "description": "Tappa Spritzzami a Lodi in 3 bar: Officina del Dolce, Vikand e Vistarini in Piazza della Vittoria 31, 36, 37."
 }
